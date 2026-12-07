@@ -30,11 +30,25 @@ const config = {
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
+  i18n: {
+    defaultLocale: 'pt-BR',
+    locales: ['pt-BR'],
+  },
   organizationName: 'renatodex', // Usually your GitHub org/user name.
   projectName: 'fabulas-e-goblins', // Usually your repo name.
   clientModules: [
     './src/analytics.js',
   ],
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Skranji:wght@400;700&display=swap',
+      type: 'text/css',
+    },
+  ],
+  customFields: {
+    bookVersion: `v${buildVersion}`,
+    bookPhase: version.phase,
+  },
 
   presets: [
     [
@@ -48,6 +62,7 @@ const config = {
         },
         blog: {
           showReadingTime: true,
+          blogSidebarTitle: 'Posts recentes',
           // Please change this to your repo.
           editUrl:
             'https://github.com/renatodex/fabulas-e-goblins/edit/master/blog/',
@@ -62,7 +77,11 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      colorMode: {
+        respectPrefersColorScheme: true,
+      },
       navbar: {
+        style: 'dark',
         title: 'Fábulas & Goblins',
         logo: {
           alt: 'Fábulas & Goblins',
@@ -71,8 +90,14 @@ const config = {
         items: [
           {
             to: 'docs/',
-            activeBasePath: 'docs',
-            label: `Livro (v${buildVersion}-${version.phase})`,
+            activeBaseRegex: '^/docs/(?!3-species)',
+            label: 'Livro',
+            position: 'left',
+          },
+          {
+            to: 'docs/3-species/specie-goblins',
+            activeBasePath: 'docs/3-species',
+            label: 'Espécies',
             position: 'left',
           },
           {
@@ -80,6 +105,16 @@ const config = {
             activeBasePath: 'database',
             label: 'Bestiário',
             position: 'left',
+          },
+          {
+            to: 'blog',
+            label: 'Blog',
+            position: 'left',
+          },
+          {
+            href: 'https://discord.gg/PRMXj4j',
+            label: 'Discord',
+            position: 'right',
           },
           {
             href: 'https://github.com/renatodex/fabulas-e-goblins',
@@ -98,6 +133,14 @@ const config = {
                 label: 'Começando a jogar',
                 to: '/docs/1-starting-the-game',
               },
+              {
+                label: 'Espécies jogáveis',
+                to: '/docs/3-species/specie-goblins',
+              },
+              {
+                label: 'Bestiário',
+                to: '/database/monsters/',
+              },
             ],
           },
           {
@@ -106,6 +149,10 @@ const config = {
               {
                 label: 'Instagram',
                 href: 'https://instagram.com/tendadogoblin',
+              },
+              {
+                label: 'Discord',
+                href: 'https://discord.gg/PRMXj4j',
               },
               {
                 label: 'GitHub',
