@@ -41,7 +41,7 @@ img[alt="Icon"] {
   --feg-card-border: var(--feg-ink);
   --feg-shadow: 4px 4px 0 var(--feg-outline);
 
-  --feg-font-display: 'Skranji', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --feg-font-display: 'Fondamento', 'Palatino Linotype', Palatino, Georgia, serif;
   --feg-font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Infima */
@@ -58,7 +58,7 @@ img[alt="Icon"] {
   --ifm-font-color-base: var(--feg-text);
   --ifm-font-family-base: var(--feg-font-body);
   --ifm-heading-font-family: var(--feg-font-display);
-  --ifm-heading-font-weight: 700;
+  --ifm-heading-font-weight: 400;
   --ifm-heading-color: var(--feg-text);
   --ifm-font-size-base: 106.25%;
   --ifm-line-height-base: 1.7;
@@ -153,8 +153,8 @@ h3 {
 
 .navbar__title {
   font-family: var(--feg-font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 400;
   color: #fff;
 }
 
@@ -328,7 +328,8 @@ h3 {
 
 .footer__title {
   font-family: var(--feg-font-display);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
+  font-weight: 400;
   color: var(--feg-lime);
 }
 
