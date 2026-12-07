@@ -121,7 +121,7 @@ a.card {
 }
 
 .heroTitle {
-  font-size: clamp(2.1rem, 3.7vw, 3rem);
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
   line-height: 1.12;
   margin: 0;
   color: #fff;
@@ -155,7 +155,7 @@ a.card {
   padding: 0.75rem 1.4rem;
   font-family: var(--feg-font-display);
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 800;
   line-height: 1.2;
   color: var(--feg-ink);
   border: 2px solid #07030f;
@@ -467,7 +467,7 @@ a.card {
 
 .dieValue {
   font-family: var(--feg-font-display);
-  font-weight: 400;
+  font-weight: 800;
   font-size: 32px;
   fill: #07030f;
 }
