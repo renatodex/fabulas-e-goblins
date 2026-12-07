@@ -1,0 +1,590 @@
+/* Página inicial. Usa os tokens --feg-* definidos em src/css/custom.css. */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  padding: 4rem 0 5rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sectionHead {
+  max-width: 44rem;
+
+  h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--feg-text-soft);
+  }
+}
+
+/* Cartão "adesivo": borda de tinta e sombra dura, como o traço das ilustrações */
+.card {
+  background: var(--feg-surface);
+  color: var(--feg-text);
+  border: 2px solid var(--feg-card-border);
+  border-radius: 1.1rem;
+  box-shadow: var(--feg-shadow);
+}
+
+a.card {
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+
+  &:hover {
+    color: var(--feg-text);
+    text-decoration: none;
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--feg-outline);
+  }
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  color: var(--ifm-color-primary);
+
+  svg {
+    font-size: 0.8em;
+    transition: transform 0.14s ease;
+  }
+
+  &:hover svg,
+  a:hover & svg {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  background: var(--feg-night);
+  border-bottom: 2px solid var(--feg-outline);
+  overflow: hidden;
+  color: #fff;
+}
+
+.heroArt {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 22% 62%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--feg-night) 0%,
+      rgba(27, 16, 51, 0.95) 30%,
+      rgba(27, 16, 51, 0.6) 45%,
+      rgba(27, 16, 51, 0) 64%
+    );
+  }
+}
+
+.heroInner {
+  position: relative;
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+}
+
+.heroCopy {
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.heroLogo {
+  width: min(19rem, 70%);
+  height: auto;
+  margin: 0 0 0.25rem -0.75rem;
+  transform: rotate(-3deg);
+  filter: drop-shadow(5px 6px 0 rgba(7, 3, 15, 0.55));
+}
+
+.heroTitle {
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  margin: 0;
+  color: #fff;
+}
+
+.heroLead {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: #ddd3f3;
+}
+
+.heroMeta {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b6a9d2;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.4rem;
+  font-family: var(--feg-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--feg-ink);
+  border: 2px solid #07030f;
+  border-radius: 0.85rem;
+  box-shadow: 4px 4px 0 #07030f;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+  &:hover {
+    color: var(--feg-ink);
+    text-decoration: none;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #07030f;
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #07030f;
+  }
+}
+
+.btnPrimary {
+  background: var(--feg-lime);
+}
+
+.btnLight {
+  background: #fff;
+}
+
+/* ---------- Pilares ---------- */
+
+.pillars {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.5rem;
+
+  h2 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    margin: 0 0 0.9rem;
+    color: var(--feg-text-soft);
+  }
+}
+
+.pillarWorld {
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* mesmo fundo da ilustração, para ela se fundir ao cartão */
+  background: #e6e9e3;
+  color: #1d1230;
+
+  h2 {
+    color: #1d1230;
+    font-size: 2rem;
+  }
+
+  p {
+    color: #4a4160;
+  }
+
+  .textLink {
+    color: #5c2ecb;
+  }
+}
+
+.pillarText {
+  padding: 2rem 2rem 0.5rem;
+}
+
+.pillarWorldArt {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 16rem;
+  max-height: 26rem;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.pillarSmall {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+
+  img {
+    flex: none;
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--feg-card-border);
+    background: #e6e9e3;
+  }
+}
+
+/* ---------- Espécies ---------- */
+
+.speciesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.speciesCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.speciesArt {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-bottom: 2px solid var(--feg-card-border);
+
+  img {
+    position: absolute;
+    inset: 1rem;
+    width: calc(100% - 2rem);
+    height: calc(100% - 2rem);
+    object-fit: contain;
+    /* as artes têm fundo branco; multiply deixa o tom do painel aparecer */
+    mix-blend-mode: multiply;
+    transition: transform 0.2s ease;
+  }
+}
+
+.speciesCard:hover .speciesArt img {
+  transform: scale(1.05);
+}
+
+.speciesBody {
+  padding: 1rem 1.25rem 1.2rem;
+
+  h3 {
+    font-size: 1.5rem;
+    margin: 0 0 0.15rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--feg-text-soft);
+  }
+}
+
+/* ---------- Faixa: sem classes ---------- */
+
+.band {
+  background: var(--feg-night);
+  border-block: 2px solid var(--feg-outline);
+  color: #efe9fb;
+  padding: 4.5rem 0;
+}
+
+.bandInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.bandCopy {
+  h2 {
+    color: #fff;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0 0 0.8rem;
+  }
+
+  h3 {
+    color: var(--feg-lime);
+    font-size: 1.3rem;
+    margin: 1.75rem 0 0.25rem;
+  }
+
+  p {
+    margin: 0 0 0.8rem;
+    color: #cfc4e8;
+  }
+
+  > p:first-of-type {
+    font-size: 1.1rem;
+  }
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+
+  a {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--feg-ink);
+    background: var(--feg-lime);
+    border: 2px solid #07030f;
+    border-radius: 999px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+    &:hover {
+      text-decoration: none;
+      transform: translate(-1px, -2px);
+      box-shadow: 2px 3px 0 #07030f;
+    }
+  }
+}
+
+.chipsLavender a {
+  background: var(--feg-lavender);
+}
+
+.bandArt {
+  display: block;
+  border: 2px solid #07030f;
+  border-radius: 1.1rem;
+  box-shadow: 8px 8px 0 #07030f;
+  overflow: hidden;
+  transform: rotate(1.5deg);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: rotate(0deg);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- Duo20 ---------- */
+
+.duo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 2.5rem 3rem;
+  background: var(--feg-surface-2);
+
+  h2 {
+    font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+    line-height: 1.2;
+    margin: 0 0 0.6rem;
+  }
+
+  p {
+    max-width: 62ch;
+    margin: 0 0 1rem;
+  }
+}
+
+.dice {
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: 8rem;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(4px 4px 0 var(--feg-outline));
+  }
+}
+
+.dieA {
+  transform: rotate(-10deg);
+  --die: var(--feg-lime);
+  --die-face: #b9ff9a;
+}
+
+.dieB {
+  transform: rotate(14deg) translateY(1.2rem);
+  margin-left: -1.2rem;
+  --die: var(--feg-lavender);
+  --die-face: #c9b8ff;
+}
+
+.dieBody {
+  fill: var(--die);
+  stroke: #07030f;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.dieFace {
+  fill: var(--die-face);
+  stroke: #07030f;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.dieEdges {
+  fill: none;
+  stroke: #07030f;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.dieValue {
+  font-family: var(--feg-font-display);
+  font-weight: 800;
+  font-size: 32px;
+  fill: #07030f;
+}
+
+/* ---------- Comunidade ---------- */
+
+.socialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.socialCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.6rem;
+
+  h3 {
+    font-size: 1.4rem;
+    margin: 0.9rem 0 0.3rem;
+  }
+
+  p {
+    flex: 1;
+    margin: 0 0 1rem;
+    color: var(--feg-text-soft);
+  }
+}
+
+.socialIcon {
+  font-size: 2.4rem;
+  color: var(--ifm-color-primary);
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 996px) {
+  .main {
+    gap: 3.5rem;
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .heroArt {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    background-position: 52% 60%;
+
+    &::after {
+      background: linear-gradient(180deg, rgba(27, 16, 51, 0) 55%, var(--feg-night) 100%);
+    }
+  }
+
+  .heroInner {
+    padding-top: 0;
+    padding-bottom: 2.5rem;
+  }
+
+  .heroLogo {
+    width: min(15rem, 62%);
+    margin-top: -4.5rem;
+  }
+
+  .heroCopy {
+    max-width: 36rem;
+  }
+
+  .pillars,
+  .bandInner {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars {
+    grid-template-rows: auto;
+  }
+
+  .pillarWorld {
+    grid-row: auto;
+  }
+
+  .speciesGrid,
+  .socialGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .band {
+    padding: 3rem 0;
+  }
+
+  .bandInner {
+    gap: 2.5rem;
+  }
+
+  .duo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .speciesGrid,
+  .socialGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillarSmall {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pillarText {
+    padding: 1.5rem 1.5rem 0.5rem;
+  }
+
+  .dice svg {
+    width: 6.5rem;
+  }
+}
